@@ -26,7 +26,7 @@ Skills are grouped into **plugins** by area, so you can install just the ones yo
 /plugin install meiskills-3d-print@meiskills
 ```
 
-Plugin skills are namespaced by their plugin, e.g. `/meiskills-3d-print:3d-model`. Claude also picks them up automatically when a task matches. To get updates: `/plugin marketplace update meiskills`.
+Plugin skills are namespaced by their plugin, e.g. `/meiskills-3d-print:3d-model`. Skills here are **manual-only** by default: they run when you type the command, never on their own (see [Invocation](#invocation)). To get updates: `/plugin marketplace update meiskills`.
 
 ### Claude Code, a single skill
 
@@ -45,6 +45,8 @@ python3 scripts/package.py      # writes dist/<skill>.zip for every skill
 ```
 
 Then in claude.ai go to **Settings → Capabilities → Skills → Upload skill**. Skills enabled in your account also sync into Claude Code when you sign in with the same account.
+
+Note: claude.ai has no manual-only setting, so uploaded skills can trigger automatically there. The zips leave out Claude Code-only frontmatter, which claude.ai rejects.
 
 ## Layout
 
@@ -69,9 +71,16 @@ scripts/
 
 1. Pick the plugin it belongs to. For a new area, copy `templates/plugin/` to `plugins/meiskills-<area>/`, set the same name in its `plugin.json`, and add it to `.claude-plugin/marketplace.json`.
 2. Copy `templates/skill/` to `plugins/<area>/skills/<skill-name>/` and write the `SKILL.md`.
-3. Bump the plugin's `version` in `plugin.json`, so installed copies update.
-4. Add a row to the catalog above and to the plugin's README.
-5. Run `python3 scripts/validate.py`, then open a PR.
+3. Keep `disable-model-invocation: true` from the template unless the skill should trigger automatically.
+4. Bump the plugin's `version` in `plugin.json`, so installed copies update.
+5. Add a row to the catalog above and to the plugin's README.
+6. Run `python3 scripts/validate.py`, then open a PR.
+
+### Invocation
+
+Skills are **manual-only** unless there's a good reason otherwise. Their frontmatter sets `disable-model-invocation: true`, so in Claude Code they run only when you type `/meiskills-<area>:<skill>`. Claude never starts them on its own, not even when another skill asks. A skill that depends on another (like `3d-model` on `3d-model-setup`) tells you which command to run.
+
+That field is a Claude Code extension. claude.ai and the Skills API only accept the standard fields (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`), so `scripts/package.py` strips everything else when it builds the zips.
 
 ### Conventions
 

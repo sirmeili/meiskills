@@ -9,6 +9,8 @@ import re
 import sys
 from pathlib import Path
 
+from frontmatter import CLAUDE_CODE_FIELDS, FM_RE, STANDARD_FIELDS, top_level_keys
+
 ROOT = Path(__file__).resolve().parent.parent
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$")
@@ -89,6 +91,12 @@ def check_skill(skill_dir: Path, seen: dict) -> None:
         err(f"{rel(skill_md)}: description is {len(desc)} characters (max 1024)")
     elif "<" in desc or ">" in desc:
         err(f"{rel(skill_md)}: description must not contain angle brackets")
+    m = FM_RE.match(skill_md.read_text(encoding="utf-8"))
+    for key in top_level_keys(m.group(1)) if m else []:
+        if key not in STANDARD_FIELDS | CLAUDE_CODE_FIELDS:
+            warn(f"{rel(skill_md)}: unknown frontmatter field '{key}' (it will be stripped from the claude.ai zip)")
+    if fm.get("disable-model-invocation", "").lower() != "true":
+        warn(f"{rel(skill_md)}: not manual-only (no 'disable-model-invocation: true'); make sure that's intended")
     if name in seen:
         err(f"{rel(skill_md)}: skill name '{name}' is also used by {seen[name]}")
     seen[name] = rel(skill_md)

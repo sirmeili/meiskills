@@ -1,6 +1,7 @@
 ---
 name: "3d-model"
 description: "Design a printable parametric OpenSCAD model with the user and publish it to their models repo: brief, concept images, CAD, printability review, test coupons, docs, PR."
+disable-model-invocation: true
 ---
 
 # 3d-model
@@ -19,7 +20,7 @@ The user sets requirements, checks designs, prints and decides. You write and re
    - `viewer`: `null`, or `{ "url_template": "...{manifest_url}..." }`;
    - `raw_base`: base URL for raw files, used to build `{manifest_url}`.
 
-   **If it's missing**, offer to run the `3d-model-setup` skill. If the user says no, infer the conventions from the repo's existing models and ask only for what you can't infer.
+   **If it's missing**, stop and tell the user to run `/meiskills-3d-print:3d-model-setup` themselves. It's manual-only, so you can't start it. If they'd rather skip setup, infer the conventions from the repo's existing models and ask only for what you can't infer.
 3. Read `docs/workflow.md`, `templates/model/*` and the newest model in `models_dir`. **The repo's own conventions win over anything below.**
 4. Check tools: `openscad --version` (needed to render and verify), plus Python for measuring files.
 

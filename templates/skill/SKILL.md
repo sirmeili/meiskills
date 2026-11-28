@@ -1,6 +1,7 @@
 ---
 name: skill-name
 description: One sentence on when to use this skill. It decides when Claude loads it, so name the task and the trigger words people actually use.
+disable-model-invocation: true
 ---
 
 # skill-name

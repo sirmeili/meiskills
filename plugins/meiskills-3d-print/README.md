@@ -2,7 +2,7 @@
 
 Skills for designing 3D-printable parts in OpenSCAD with Claude as a design partner, and keeping them in a git repo with docs, test coupons and an optional in-browser 3D viewer.
 
-Installs as `meiskills-3d-print@meiskills`; skills run as `/meiskills-3d-print:<skill>`.
+Installs as `meiskills-3d-print@meiskills`. Both skills are **manual-only** in Claude Code: they run when you type `/meiskills-3d-print:<skill>`, never on their own.
 
 | Skill | Use it when |
 |---|---|
