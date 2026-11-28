@@ -6,9 +6,9 @@
   },
   "plugins": [
     {
-      "name": "3d-printing",
-      "source": "./plugins/3d-printing",
-      "description": "Design parametric, printable OpenSCAD models with Claude and keep them in a models repo"
+      "name": "meiskills",
+      "source": "./",
+      "description": "Every meiskills skill, under the /meiskills: namespace"
     }
   ]
 }

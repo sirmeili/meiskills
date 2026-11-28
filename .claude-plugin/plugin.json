@@ -1,0 +1,12 @@
+{
+  "name": "meiskills",
+  "version": "1.0.0",
+  "description": "sirmeili's growing catalog of Agent Skills, all under the /meiskills: namespace",
+  "author": {
+    "name": "sirmeili"
+  },
+  "homepage": "https://github.com/sirmeili/meiskills",
+  "repository": "https://github.com/sirmeili/meiskills",
+  "license": "MIT",
+  "keywords": ["skills", "agentic-engineering", "3d-printing", "openscad"]
+}
