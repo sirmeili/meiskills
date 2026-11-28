@@ -129,6 +129,10 @@ def main() -> int:
             check_name("plugin", name, rel(plugin / ".claude-plugin" / "plugin.json"))
             if name != plugin.name:
                 err(f"{rel(plugin)}: plugin.json name '{name}' must match its folder")
+            # every plugin is meiskills-<area>, so skills run as /meiskills-<area>:<skill>
+            prefix = (market or {}).get("name", "meiskills") + "-"
+            if not name.startswith(prefix) or name == prefix:
+                err(f"{rel(plugin)}: plugin name '{name}' must be '{prefix}<area>'")
             if name not in listed:
                 err(f"{rel(plugin)}: not listed in .claude-plugin/marketplace.json")
             elif listed[name] != plugin.resolve():

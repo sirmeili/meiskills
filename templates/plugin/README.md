@@ -1,4 +1,6 @@
-# plugin-name
+# meiskills-area
+
+Installs as `meiskills-area@meiskills`; skills run as `/meiskills-area:<skill>`.
 
 What area these skills cover, in one or two sentences.
 

@@ -12,10 +12,10 @@ The repo works three ways:
 
 | Plugin | Skill | What it does |
 |---|---|---|
-| [3d-printing](plugins/3d-printing/) | [`3d-model`](plugins/3d-printing/skills/3d-model/SKILL.md) | Designs a printable, parametric OpenSCAD model with you and publishes it to your models repo: brief, concept images, CAD, printability review, test coupons, docs, PR. |
-| | [`3d-model-setup`](plugins/3d-printing/skills/3d-model-setup/SKILL.md) | Sets up a git repo for OpenSCAD models: structure, templates, workflow doc, `3d-models.json` config, optional [3D Mockup Viewer](https://github.com/sirmeili/3d-mockup-viewer), GitHub and branch protection. |
+| [meiskills-3d-print](plugins/meiskills-3d-print/) | [`3d-model`](plugins/meiskills-3d-print/skills/3d-model/SKILL.md) | Designs a printable, parametric OpenSCAD model with you and publishes it to your models repo: brief, concept images, CAD, printability review, test coupons, docs, PR. |
+| | [`3d-model-setup`](plugins/meiskills-3d-print/skills/3d-model-setup/SKILL.md) | Sets up a git repo for OpenSCAD models: structure, templates, workflow doc, `3d-models.json` config, optional [3D Mockup Viewer](https://github.com/sirmeili/3d-mockup-viewer), GitHub and branch protection. |
 
-Skills are grouped into **plugins** by area, so you can install just the ones you need.
+Skills are grouped into **plugins** by area, so you can install just the ones you need. Every plugin is named `meiskills-<area>`, so its skills run as `/meiskills-<area>:<skill>`.
 
 ## Install
 
@@ -23,17 +23,17 @@ Skills are grouped into **plugins** by area, so you can install just the ones yo
 
 ```text
 /plugin marketplace add sirmeili/meiskills
-/plugin install 3d-printing@meiskills
+/plugin install meiskills-3d-print@meiskills
 ```
 
-Plugin skills are namespaced, e.g. `/3d-printing:3d-model`. Claude also picks them up automatically when a task matches. To get updates: `/plugin marketplace update meiskills`.
+Plugin skills are namespaced by their plugin, e.g. `/meiskills-3d-print:3d-model`. Claude also picks them up automatically when a task matches. To get updates: `/plugin marketplace update meiskills`.
 
 ### Claude Code, a single skill
 
 Copy one skill folder into your personal skills directory:
 
 ```sh
-cp -r plugins/3d-printing/skills/3d-model ~/.claude/skills/
+cp -r plugins/meiskills-3d-print/skills/3d-model ~/.claude/skills/
 ```
 
 ### claude.ai
@@ -49,9 +49,9 @@ Then in claude.ai go to **Settings → Capabilities → Skills → Upload skill*
 ## Layout
 
 ```
-.claude-plugin/marketplace.json     lists every plugin in this repo
+.claude-plugin/marketplace.json     lists every plugin (meiskills-<area>)
 plugins/
-  <plugin>/
+  meiskills-<area>/
     .claude-plugin/plugin.json      name, version, description
     README.md                       what the plugin covers
     skills/
@@ -67,7 +67,7 @@ scripts/
 
 ## Adding a skill
 
-1. Pick the plugin it belongs to. For a new area, copy `templates/plugin/` to `plugins/<area>/` and add it to `.claude-plugin/marketplace.json`.
+1. Pick the plugin it belongs to. For a new area, copy `templates/plugin/` to `plugins/meiskills-<area>/`, set the same name in its `plugin.json`, and add it to `.claude-plugin/marketplace.json`.
 2. Copy `templates/skill/` to `plugins/<area>/skills/<skill-name>/` and write the `SKILL.md`.
 3. Bump the plugin's `version` in `plugin.json`, so installed copies update.
 4. Add a row to the catalog above and to the plugin's README.
@@ -75,7 +75,7 @@ scripts/
 
 ### Conventions
 
-- **Names:** lowercase kebab-case. The skill's folder name matches its `name:` in the frontmatter, and never contains "claude" or "anthropic".
+- **Names:** lowercase kebab-case, never containing "claude" or "anthropic". Plugins are `meiskills-<area>` (short area: `3d-print`, not `3d-printing-and-cad`), and the folder name matches the name in `plugin.json`. A skill's folder name matches its `name:` in the frontmatter.
 - **Description:** one sentence on *when* to use the skill (it decides when Claude loads it), under 1024 characters, no angle brackets.
 - **Generic:** no personal paths, repo names or secrets. Anything user-specific is read from a config file or asked for.
 - **Origin:** keep skills grounded in real work. Each one comes from a workflow that was actually done, and its lessons are written in as checks.
