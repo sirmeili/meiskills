@@ -1,6 +1,7 @@
 ---
 name: "3d-model-setup"
 description: "Set up a git repo for parametric OpenSCAD models (structure, templates, workflow doc, 3d-models.json config, optional 3D viewer, GitHub, branch protection) for the 3d-model skill."
+disable-model-invocation: true
 ---
 
 # 3d-model-setup
@@ -165,4 +166,4 @@ Tell the user:
 - which viewer is configured, and its README-link format;
 - whether branch protection is on, or the steps if they need to do it themselves.
 
-Then suggest starting the first model with the `3d-model` skill.
+Then suggest starting the first model by running `/meiskills-3d-print:3d-model`. It is manual-only, so the user starts it.
