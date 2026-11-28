@@ -1,0 +1,12 @@
+{
+  "name": "meiskills-area",
+  "version": "0.1.0",
+  "description": "One line on the area these skills cover",
+  "author": {
+    "name": "sirmeili"
+  },
+  "homepage": "https://github.com/sirmeili/meiskills/tree/main/plugins/meiskills-area",
+  "repository": "https://github.com/sirmeili/meiskills",
+  "license": "MIT",
+  "keywords": []
+}

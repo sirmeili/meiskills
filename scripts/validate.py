@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the repo's structure: the meiskills plugin, its marketplace and every skill.
+"""Check the repo's structure: marketplace, plugins and skills.
 
 Run from anywhere: python3 scripts/validate.py
 Exits non-zero if anything is wrong. Standard library only.
@@ -95,54 +95,71 @@ def check_skill(skill_dir: Path, seen: dict) -> None:
 
 
 def main() -> int:
-    # The whole repo is one plugin, "meiskills", so every skill shares the
-    # /meiskills: namespace. The marketplace lists just that plugin at "./".
     market = load_json(ROOT / ".claude-plugin" / "marketplace.json")
-    manifest = load_json(ROOT / ".claude-plugin" / "plugin.json")
-    plugin_name = (manifest or {}).get("name", "")
-
-    if manifest is not None:
-        check_name("plugin", plugin_name, ".claude-plugin/plugin.json")
-        if not SEMVER_RE.match(manifest.get("version", "")):
-            err(".claude-plugin/plugin.json: needs a semver 'version' (e.g. 1.0.0)")
-        if not manifest.get("description"):
-            err(".claude-plugin/plugin.json: needs a 'description'")
-
+    listed = {}
     if market is not None:
         for field in ("name", "owner", "plugins"):
             if field not in market:
                 err(f".claude-plugin/marketplace.json: missing '{field}'")
         check_name("marketplace", market.get("name", ""), ".claude-plugin/marketplace.json")
-        entries = market.get("plugins", [])
-        if len(entries) != 1:
-            err(".claude-plugin/marketplace.json: should list exactly one plugin (this repo)")
-        for i, entry in enumerate(entries):
+        for i, entry in enumerate(market.get("plugins", [])):
             where = f".claude-plugin/marketplace.json plugins[{i}]"
-            if entry.get("name") != plugin_name:
-                err(f"{where}: name '{entry.get('name')}' must match plugin.json name '{plugin_name}'")
-            if entry.get("source") not in ("./", "."):
-                err(f"{where}: source must be \"./\" (the repo root is the plugin)")
+            name, source = entry.get("name"), entry.get("source")
+            if not name or not source:
+                err(f"{where}: needs 'name' and 'source'")
+                continue
+            if name in listed:
+                err(f"{where}: plugin '{name}' is listed twice")
+            if isinstance(source, str):
+                if ".." in source:
+                    err(f"{where}: source must not contain '..'")
+                path = (ROOT / source).resolve()
+                if not path.is_dir():
+                    err(f"{where}: source '{source}' does not exist")
+                listed[name] = path
             if not entry.get("description"):
                 warn(f"{where}: no description (shown when browsing /plugin)")
 
     seen_skills: dict = {}
-    skills = ROOT / "skills"
-    skill_dirs = sorted(s for s in skills.iterdir() if s.is_dir()) if skills.is_dir() else []
-    if not skill_dirs:
-        err("skills/: no skills found")
-    for skill_dir in skill_dirs:
-        check_skill(skill_dir, seen_skills)
+    plugins_dir = ROOT / "plugins"
+    for plugin in sorted(p for p in plugins_dir.iterdir() if p.is_dir()) if plugins_dir.is_dir() else []:
+        manifest = load_json(plugin / ".claude-plugin" / "plugin.json")
+        if manifest is not None:
+            name = manifest.get("name", "")
+            check_name("plugin", name, rel(plugin / ".claude-plugin" / "plugin.json"))
+            if name != plugin.name:
+                err(f"{rel(plugin)}: plugin.json name '{name}' must match its folder")
+            # every plugin is meiskills-<area>, so skills run as /meiskills-<area>:<skill>
+            prefix = (market or {}).get("name", "meiskills") + "-"
+            if not name.startswith(prefix) or name == prefix:
+                err(f"{rel(plugin)}: plugin name '{name}' must be '{prefix}<area>'")
+            if name not in listed:
+                err(f"{rel(plugin)}: not listed in .claude-plugin/marketplace.json")
+            elif listed[name] != plugin.resolve():
+                err(f"{rel(plugin)}: marketplace source points somewhere else")
+            if not SEMVER_RE.match(manifest.get("version", "")):
+                err(f"{rel(plugin)}: plugin.json needs a semver 'version' (e.g. 1.0.0)")
+            if not manifest.get("description"):
+                err(f"{rel(plugin)}: plugin.json needs a 'description'")
+        if not (plugin / "README.md").is_file():
+            warn(f"{rel(plugin)}: no README.md")
+        skills = plugin / "skills"
+        skill_dirs = sorted(s for s in skills.iterdir() if s.is_dir()) if skills.is_dir() else []
+        if not skill_dirs:
+            err(f"{rel(plugin)}: no skills in skills/")
+        for skill_dir in skill_dirs:
+            check_skill(skill_dir, seen_skills)
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8") if (ROOT / "README.md").is_file() else ""
     for name in seen_skills:
         if f"`{name}`" not in readme:
-            warn(f"README.md: skill '{name}' is not in the catalog")
+            warn(f"README.md: skill '{name}' is not in the catalog table")
 
     for w in warnings:
         print(f"warning: {w}")
     for e in errors:
         print(f"error:   {e}")
-    print(f"plugin '{plugin_name}', {len(seen_skills)} skill(s): "
+    print(f"{len(listed)} plugin(s), {len(seen_skills)} skill(s): "
           f"{len(errors)} error(s), {len(warnings)} warning(s)")
     return 1 if errors else 0
 

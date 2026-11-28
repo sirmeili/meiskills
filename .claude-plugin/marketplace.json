@@ -6,9 +6,9 @@
   },
   "plugins": [
     {
-      "name": "meiskills",
-      "source": "./",
-      "description": "Every meiskills skill, under the /meiskills: namespace"
+      "name": "meiskills-3d-print",
+      "source": "./plugins/meiskills-3d-print",
+      "description": "Design parametric, printable OpenSCAD models with Claude and keep them in a models repo"
     }
   ]
 }

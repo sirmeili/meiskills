@@ -14,7 +14,7 @@ SKIP = {".DS_Store", "Thumbs.db", "__pycache__"}
 
 
 def main(names: list[str]) -> int:
-    skills = sorted(p.parent for p in ROOT.glob("skills/*/SKILL.md"))
+    skills = sorted(p.parent for p in ROOT.glob("plugins/*/skills/*/SKILL.md"))
     if names:
         skills = [s for s in skills if s.name in names]
         missing = set(names) - {s.name for s in skills}
