@@ -1,0 +1,86 @@
+# meiskills
+
+A growing catalog of [Agent Skills](https://agentskills.io) I've built while learning agentic engineering. Each skill packages a workflow that worked well in practice: the steps, the checks and the lessons learned, so Claude can repeat it.
+
+The repo works three ways:
+
+- **A catalog** you can browse on GitHub.
+- **A Claude Code plugin marketplace**: install with `/plugin`.
+- **Upload-ready zips** for claude.ai (Settings → Capabilities → Skills).
+
+## Catalog
+
+| Plugin | Skill | What it does |
+|---|---|---|
+| [3d-printing](plugins/3d-printing/) | [`3d-model`](plugins/3d-printing/skills/3d-model/SKILL.md) | Designs a printable, parametric OpenSCAD model with you and publishes it to your models repo: brief, concept images, CAD, printability review, test coupons, docs, PR. |
+| | [`3d-model-setup`](plugins/3d-printing/skills/3d-model-setup/SKILL.md) | Sets up a git repo for OpenSCAD models: structure, templates, workflow doc, `3d-models.json` config, optional [3D Mockup Viewer](https://github.com/sirmeili/3d-mockup-viewer), GitHub and branch protection. |
+
+Skills are grouped into **plugins** by area, so you can install just the ones you need.
+
+## Install
+
+### Claude Code (recommended)
+
+```text
+/plugin marketplace add sirmeili/meiskills
+/plugin install 3d-printing@meiskills
+```
+
+Plugin skills are namespaced, e.g. `/3d-printing:3d-model`. Claude also picks them up automatically when a task matches. To get updates: `/plugin marketplace update meiskills`.
+
+### Claude Code, a single skill
+
+Copy one skill folder into your personal skills directory:
+
+```sh
+cp -r plugins/3d-printing/skills/3d-model ~/.claude/skills/
+```
+
+### claude.ai
+
+Download the skill's zip from [Releases](../../releases), or build them yourself:
+
+```sh
+python3 scripts/package.py      # writes dist/<skill>.zip for every skill
+```
+
+Then in claude.ai go to **Settings → Capabilities → Skills → Upload skill**. Skills enabled in your account also sync into Claude Code when you sign in with the same account.
+
+## Layout
+
+```
+.claude-plugin/marketplace.json     lists every plugin in this repo
+plugins/
+  <plugin>/
+    .claude-plugin/plugin.json      name, version, description
+    README.md                       what the plugin covers
+    skills/
+      <skill>/
+        SKILL.md                    the skill (frontmatter + instructions)
+        ...                         optional scripts/, references/, assets/
+templates/                          starting points for a new plugin or skill
+scripts/
+  validate.py                       checks structure, frontmatter and the marketplace
+  package.py                        zips each skill for claude.ai
+.github/workflows/validate.yml      runs validate.py on every push and PR
+```
+
+## Adding a skill
+
+1. Pick the plugin it belongs to. For a new area, copy `templates/plugin/` to `plugins/<area>/` and add it to `.claude-plugin/marketplace.json`.
+2. Copy `templates/skill/` to `plugins/<area>/skills/<skill-name>/` and write the `SKILL.md`.
+3. Bump the plugin's `version` in `plugin.json`, so installed copies update.
+4. Add a row to the catalog above and to the plugin's README.
+5. Run `python3 scripts/validate.py`, then open a PR.
+
+### Conventions
+
+- **Names:** lowercase kebab-case. The skill's folder name matches its `name:` in the frontmatter, and never contains "claude" or "anthropic".
+- **Description:** one sentence on *when* to use the skill (it decides when Claude loads it), under 1024 characters, no angle brackets.
+- **Generic:** no personal paths, repo names or secrets. Anything user-specific is read from a config file or asked for.
+- **Origin:** keep skills grounded in real work. Each one comes from a workflow that was actually done, and its lessons are written in as checks.
+- **Versioning:** semver per plugin. Patch for wording, minor for new steps or skills, major for changes that break existing setups.
+
+## License
+
+[MIT](LICENSE)

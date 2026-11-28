@@ -1,0 +1,12 @@
+{
+  "name": "3d-printing",
+  "version": "1.0.0",
+  "description": "Design parametric, printable OpenSCAD models with Claude and keep them in a models repo",
+  "author": {
+    "name": "sirmeili"
+  },
+  "homepage": "https://github.com/sirmeili/meiskills/tree/main/plugins/3d-printing",
+  "repository": "https://github.com/sirmeili/meiskills",
+  "license": "MIT",
+  "keywords": ["3d-printing", "openscad", "parametric", "gridfinity", "fdm"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "meiskills",
+  "description": "A growing catalog of Agent Skills from sirmeili's agentic engineering work",
+  "owner": {
+    "name": "sirmeili"
+  },
+  "plugins": [
+    {
+      "name": "3d-printing",
+      "source": "./plugins/3d-printing",
+      "description": "Design parametric, printable OpenSCAD models with Claude and keep them in a models repo"
+    }
+  ]
+}
