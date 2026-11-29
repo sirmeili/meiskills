@@ -1,12 +1,12 @@
 ---
 name: mutation-test
-description: Mutation-test code to check whether its tests catch real bugs. Default scope is the current branch's changes; `scan` lists weak spots across the codebase without mutating; `all` mutates the whole codebase.
+description: Mutation-test code to check whether its tests catch real bugs, and which tests add nothing. Default scope is the current branch's changes; `scan` lists weak spots across the codebase without mutating; `all` mutates the whole codebase.
 disable-model-invocation: true
 ---
 
 # mutation-test
 
-Plant small bugs, run the tests, report the ones no test catches. Mutate in a throwaway worktree, never the user's checkout.
+Plant small bugs, run the tests, report the ones no test catches and the tests that catch nothing another test doesn't. Mutate in a throwaway worktree, never the user's checkout.
 
 ## Scope (from the argument)
 
@@ -20,14 +20,17 @@ Plant small bugs, run the tests, report the ones no test catches. Mutate in a th
 1. **Preflight.** Tree clean (only committed code is tested; ask the user to commit or stash, never do it for them) and tests green. Remove any leftover `mutation-*` worktree from `git worktree list`.
 2. **Worktree.** `git worktree add --detach <temp-dir>/mutation-<repo> HEAD`, then run the doc's "Worktree prep" (or the project's normal install). If prep fails, ask: fall back to the checkout (in place: restore after every run) or stop.
 3. **Mutate**, inside the worktree:
-   - **Tool:** if `docs/agents/mutation-testing.md` exists, run its command for the scope and read survivors from its output. Heed its gotchas.
-   - **By hand** (≤15 mutants unless `all`): changes a real bug would make: flip a comparison or boolean, shift a boundary (`<`→`<=`, ±1), remove a call, swap a return value, empty a collection. Skip logs, messages, dead code. Per mutant: apply, run only the relevant tests, record caught/survived, `git checkout -- <file>`. Never mutate tests.
+   - **Tool:** if `docs/agents/mutation-testing.md` exists, run its command for the scope and read survivors from its output, plus which tests killed each mutant where its "Killed by" line says how. Heed its gotchas.
+   - **By hand** (≤15 mutants unless `all`): changes a real bug would make: flip a comparison or boolean, shift a boundary (`<`→`<=`, ±1), remove a call, swap a return value, empty a collection. Skip logs, messages, dead code. Per mutant: apply, run the relevant tests to the end (no fail-fast), record caught/survived and every test that failed, `git checkout -- <file>`. Never mutate tests.
    - If every mutant is killed, check one killed mutant's output: a broken test command kills everything.
 4. **Clean up**, even after an interruption: `git worktree remove --force <path>`. If run in place, `git restore` any changed source.
 5. **Report.** `Caught X / Y.` Then one checklist line per survivor:
    `- [ ] file:line — <original> → <mutant>: <what's untested>. Test: <the case to add>.`
    Mark a survivor `(equivalent)` instead if it can't change behaviour.
+   **Redundant tests**, when you know which tests killed which mutants: a test that ran against the scope and killed no mutant some other test didn't also kill. One line each:
+   `- [ ] test file:line test-name — kills only <mutants>, all also killed by <tests>. Candidate to delete or merge.`
+   These are candidates, judged only against this run's mutants: keep a test that documents a spec requirement or covers code outside the scope. Under ~15 mutants, say the evidence is thin. Kill data unavailable: say so and skip the section.
 6. **Ask:** fix, log, or done?
-   - **fix**: write the missing tests in the user's checkout. Prove each: apply its mutant, run the new test, `git restore` that source file. Leave the tests uncommitted.
+   - **fix**: write the missing tests in the user's checkout. Prove each: apply its mutant, run the new test, `git restore` that source file. Delete or merge only the redundant tests the user picks, and suggest a commit message naming this run as the reason, so `test-integrity` reads the deletion as justified. Leave the changes uncommitted.
    - **log**: one issue titled `Mutation test gaps: <scope>` with the checklist as its body. If `docs/agents/issue-tracker.md` exists, file it as that file says, labelled with the `needs-triage` string from `docs/agents/triage-labels.md` (if present). Otherwise print the issue for the user to paste.
    - **done**: stop.

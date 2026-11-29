@@ -14,8 +14,11 @@ The repo works three ways:
 |---|---|---|
 | [meiskills-3d-print](plugins/meiskills-3d-print/) | [`3d-model`](plugins/meiskills-3d-print/skills/3d-model/SKILL.md) | Designs a printable, parametric OpenSCAD model with you and publishes it to your models repo: brief, concept images, CAD, printability review, test coupons, docs, PR. |
 | | [`3d-model-setup`](plugins/meiskills-3d-print/skills/3d-model-setup/SKILL.md) | Sets up a git repo for OpenSCAD models: structure, templates, workflow doc, `3d-models.json` config, optional [3D Mockup Viewer](https://github.com/sirmeili/3d-mockup-viewer), GitHub and branch protection. |
-| [meiskills-agentic-engineering](plugins/meiskills-agentic-engineering/) | [`mutation-test`](plugins/meiskills-agentic-engineering/skills/mutation-test/SKILL.md) | Plants small bugs and reports the ones your tests miss. Scope: the branch's changes, a `scan` of weak spots, or `all`. Then fix the gaps, log them as one issue, or stop. |
-| | [`mutation-test-setup`](plugins/meiskills-agentic-engineering/skills/mutation-test-setup/SKILL.md) | Optional, once per repo: installs a mutation tool for your language and writes `docs/agents/mutation-testing.md` with the run commands. |
+| [meiskills-agentic-engineering](plugins/meiskills-agentic-engineering/) | [`mutation-test`](plugins/meiskills-agentic-engineering/skills/mutation-test/SKILL.md) | Plants small bugs and reports the ones your tests miss, plus tests that catch nothing another test doesn't. Scope: the branch's changes, a `scan` of weak spots, or `all`. Then fix the gaps, log them as one issue, or stop. |
+| | [`setup-test-checks`](plugins/meiskills-agentic-engineering/skills/setup-test-checks/SKILL.md) | Once per repo: adds `test-integrity` and `red-check` to the repo's pre-PR rules (folding in rules that already overlap), and optionally installs a mutation tool. Writes nothing without your approval. |
+| | [`test-integrity`](plugins/meiskills-agentic-engineering/skills/test-integrity/SKILL.md) | Reads the branch's diff for tests weakened to get to green (skipped, deleted, loosened, goalposts moved, failures swallowed, config relaxed), judges each against the spec, then fix, log as one issue, or stop. |
+| | [`red-check`](plugins/meiskills-agentic-engineering/skills/red-check/SKILL.md) | Reverts the branch's source in a throwaway worktree and runs its new tests: each must fail, for the right reason, or it proves nothing about the change. |
+| | [`suite-health`](plugins/meiskills-agentic-engineering/skills/suite-health/SKILL.md) | Runs the suite several times in shuffled order and reports flaky, order-dependent, slow and long-skipped tests. |
 
 Skills are grouped into **plugins** by area, so you can install just the ones you need. Every plugin is named `meiskills-<area>`, so its skills run as `/meiskills-<area>:<skill>`.
 
@@ -81,6 +84,8 @@ scripts/
 ### Invocation
 
 Skills are **manual-only** unless there's a good reason otherwise. Their frontmatter sets `disable-model-invocation: true`, so in Claude Code they run only when you type `/meiskills-<area>:<skill>`. Claude never starts them on its own, not even when another skill asks. A skill that depends on another (like `3d-model` on `3d-model-setup`) tells you which command to run.
+
+The good reason: a skill an agent or another skill must start, such as a pre-PR check a repo's `AGENTS.md` asks for. Such a skill drops `disable-model-invocation`, sets `metadata:` / `  invocation: model` so `validate.py` knows it's intended, and scopes its description to when it should fire. Its always-loaded description is its cost, so keep it to one sentence of triggers.
 
 That field is a Claude Code extension. claude.ai and the Skills API only accept the standard fields (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`), so `scripts/package.py` strips everything else when it builds the zips.
 

@@ -95,8 +95,10 @@ def check_skill(skill_dir: Path, seen: dict) -> None:
     for key in top_level_keys(m.group(1)) if m else []:
         if key not in STANDARD_FIELDS | CLAUDE_CODE_FIELDS:
             warn(f"{rel(skill_md)}: unknown frontmatter field '{key}' (it will be stripped from the claude.ai zip)")
-    if fm.get("disable-model-invocation", "").lower() != "true":
-        warn(f"{rel(skill_md)}: not manual-only (no 'disable-model-invocation: true'); make sure that's intended")
+    # Agent-invokable on purpose: metadata.invocation: model (survives the claude.ai zip)
+    model_invoked = bool(m and re.search(r"^metadata:\s*\n(?:[ \t]+.*\n?)*?[ \t]+invocation:\s*model\s*$", m.group(1), re.M))
+    if fm.get("disable-model-invocation", "").lower() != "true" and not model_invoked:
+        warn(f"{rel(skill_md)}: not manual-only (no 'disable-model-invocation: true' or 'metadata: invocation: model'); make sure that's intended")
     if name in seen:
         err(f"{rel(skill_md)}: skill name '{name}' is also used by {seen[name]}")
     seen[name] = rel(skill_md)
