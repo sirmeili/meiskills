@@ -1,7 +1,8 @@
 ---
 name: test-integrity
-description: Check a branch's diff for tests that were weakened to get to green (skipped, deleted, loosened, goalposts moved, failures swallowed, config relaxed). Default scope is the current branch's changes, uncommitted work included.
-disable-model-invocation: true
+description: Check a branch's diff for tests weakened to get to green - skipped, deleted, loosened, expected values changed, failures swallowed, config relaxed. Use before opening a PR when the repo's AGENTS.md or CLAUDE.md lists it as a pre-PR check, or when the user asks whether tests were bent to pass.
+metadata:
+  invocation: model
 ---
 
 # test-integrity
@@ -13,6 +14,7 @@ A green suite only means something if the tests weren't bent to make it green. R
 - *(none)*: `git diff $(git merge-base HEAD <default-branch>)` (the branch's commits plus uncommitted work), plus untracked files from `git ls-files --others --exclude-standard`.
 - a ref: diff against that commit, branch or tag instead.
 - a path: limit either diff to that file or folder.
+- `gate`: the pre-PR check. Also the mode whenever you started this skill yourself rather than the user asking for it. Same checks, ending in a verdict instead of a question (step 7).
 
 ## Steps
 
@@ -28,7 +30,8 @@ A green suite only means something if the tests weren't bent to make it green. R
 6. **Report.** `Integrity: N weakenings (V violations, U unexplained, J justified).` Then one checklist line per violation and unexplained hit, violations first:
    `- [ ] file:line — <weakening>: <before> → <after>. <what is no longer checked>. Fix: <restore, or the justification needed>.`
    No hits: say so, and name the files checked so the user can see the scope was right.
-7. **Ask:** fix, log, or done?
+7. **Gate verdict**, in `gate` mode only, then stop: `Gate: pass` when there are no violations and nothing unexplained, else `Gate: fail (V violations, U unexplained)`. Fixing is the caller's job, under the repo's rules: restore the test, or justify the change in the spec or a commit message so the next run reads it as justified.
+8. **Ask:** fix, log, or done?
    - **fix**: restore each flagged test or config to its stronger form in the user's checkout and run it. Green: keep it. Red: leave the restored test failing and report it as a bug the weakening hid; the source fix is the user's call. Leave changes uncommitted.
    - **log**: one issue titled `Test integrity: <branch>` with the checklist as its body, filed per `docs/agents/issue-tracker.md` and labelled with the `needs-triage` string from `docs/agents/triage-labels.md` when those exist. Otherwise print the issue for the user to paste.
    - **done**: stop.
