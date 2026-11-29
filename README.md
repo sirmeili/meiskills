@@ -16,6 +16,7 @@ The repo works three ways:
 | | [`3d-model-setup`](plugins/meiskills-3d-print/skills/3d-model-setup/SKILL.md) | Sets up a git repo for OpenSCAD models: structure, templates, workflow doc, `3d-models.json` config, optional [3D Mockup Viewer](https://github.com/sirmeili/3d-mockup-viewer), GitHub and branch protection. |
 | [meiskills-agentic-engineering](plugins/meiskills-agentic-engineering/) | [`mutation-test`](plugins/meiskills-agentic-engineering/skills/mutation-test/SKILL.md) | Plants small bugs and reports the ones your tests miss. Scope: the branch's changes, a `scan` of weak spots, or `all`. Then fix the gaps, log them as one issue, or stop. |
 | | [`mutation-test-setup`](plugins/meiskills-agentic-engineering/skills/mutation-test-setup/SKILL.md) | Optional, once per repo: installs a mutation tool for your language and writes `docs/agents/mutation-testing.md` with the run commands. |
+| | [`test-integrity`](plugins/meiskills-agentic-engineering/skills/test-integrity/SKILL.md) | Reads the branch's diff for tests weakened to get to green (skipped, deleted, loosened, goalposts moved, failures swallowed, config relaxed), judges each against the spec, then fix, log as one issue, or stop. |
 
 Skills are grouped into **plugins** by area, so you can install just the ones you need. Every plugin is named `meiskills-<area>`, so its skills run as `/meiskills-<area>:<skill>`.
 
