@@ -1,6 +1,6 @@
 {
   "name": "meiskills-agentic-engineering",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Skills for checking and improving the work AI coding agents produce, starting with mutation testing",
   "author": {
     "name": "sirmeili"
