@@ -1,0 +1,12 @@
+{
+  "name": "meiskills-agentic-engineering",
+  "version": "1.0.0",
+  "description": "Skills for checking and improving the work AI coding agents produce, starting with mutation testing",
+  "author": {
+    "name": "sirmeili"
+  },
+  "homepage": "https://github.com/sirmeili/meiskills/tree/main/plugins/meiskills-agentic-engineering",
+  "repository": "https://github.com/sirmeili/meiskills",
+  "license": "MIT",
+  "keywords": ["agentic-engineering", "mutation-testing", "testing", "test-quality"]
+}

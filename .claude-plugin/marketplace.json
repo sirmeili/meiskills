@@ -9,6 +9,11 @@
       "name": "meiskills-3d-print",
       "source": "./plugins/meiskills-3d-print",
       "description": "Design parametric, printable OpenSCAD models with Claude and keep them in a models repo"
+    },
+    {
+      "name": "meiskills-agentic-engineering",
+      "source": "./plugins/meiskills-agentic-engineering",
+      "description": "Skills for checking and improving the work AI coding agents produce, starting with mutation testing"
     }
   ]
 }
