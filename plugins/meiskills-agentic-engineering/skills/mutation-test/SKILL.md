@@ -17,10 +17,10 @@ Plant small bugs, run the tests, report the ones no test catches.
 
 ## Steps
 
-1. **Preflight.** The working tree must be clean and tests green. If not, stop and say why.
+1. **Preflight.** The working tree must be clean (ask the user to commit or stash; never do it for them) and tests green. If not, stop and say why. The clean tree is what makes every later restore safe.
 2. **Tool?** If `docs/agents/mutation-testing.md` exists, run its command for the scope, read survivors from its output, and skip to step 4. Otherwise mutate by hand.
 3. **By hand** (≤15 mutants unless `all`). Pick changes a real bug would make: flip a comparison or boolean, shift a boundary (`<`→`<=`, ±1), remove a call or statement, swap a return value, empty a collection. Skip logs, messages and dead code. For each: apply one mutant, run only the relevant tests, record caught/survived, `git checkout -- <file>`. Never mutate tests. Never commit.
-4. **Confirm clean.** `git status` shows no changes from mutants.
+4. **Confirm clean.** After every run (tool or hand, finished or interrupted), `git status`. Any changed source file is a leftover mutant: `git restore` it.
 5. **Report.** `Caught X / Y.` Then one checklist line per survivor:
    `- [ ] file:line — <original> → <mutant>: <what's untested>. Test: <the case to add>.`
    Mark a survivor `(equivalent)` instead if it can't change behaviour.

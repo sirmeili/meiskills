@@ -10,6 +10,7 @@ Install a mutation tool and record how to run it. Optional: `mutation-test` muta
 
 ## Steps
 
+0. **Clean tree.** `git status` must show no changes; some tools edit source in place. If dirty, ask the user to commit or stash, then stop.
 1. **Detect** the language(s), package manager and test runner from the repo's manifests. If `docs/agents/mutation-testing.md` exists, show it and ask whether to redo it.
 2. **Matt Pocock skills.** If `docs/agents/issue-tracker.md` exists, say this repo already uses them and that `mutation-test` will log to that tracker. If it doesn't, but the `setup-matt-pocock-skills` skill is available, suggest running it first so logging can reach a tracker; carry on if the user skips it.
 3. **Recommend** one tool and wait for a yes:
@@ -25,7 +26,7 @@ Install a mutation tool and record how to run it. Optional: `mutation-test` muta
 
    Other language: search for its standard mutation tool, or stop and tell the user `mutation-test` will mutate by hand.
 4. **Install** it as a dev dependency or local tool, with minimal config (tests only, no CI). Check the real flags with the tool's `--help` or docs; don't guess.
-5. **Prove it**: run it on one small file and confirm it reports killed and survived mutants.
+5. **Prove it**: run it on one small file and confirm it reports killed and survived mutants. Then `git status`: if source files changed, `git restore` them (safe: the tree was clean) and note the tool runs in place.
 6. **Write `docs/agents/mutation-testing.md`**:
 
    ```markdown
@@ -35,6 +36,7 @@ Install a mutation tool and record how to run it. Optional: `mutation-test` muta
    - Changed files: `<command, or "pass each changed file to the one-file command">`
    - Whole codebase: `<command>`
    - Survivors: <where/how the output lists survived mutants>
+   - In place: <yes/no>. If a run is interrupted: `git restore .`
    ```
 
 7. **Link it.** If `CLAUDE.md` (or `AGENTS.md`) has an `## Agent skills` block, add: `- Mutation testing: see docs/agents/mutation-testing.md`.
