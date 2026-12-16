@@ -13,7 +13,7 @@
     {
       "name": "meiskills-agentic-engineering",
       "source": "./plugins/meiskills-agentic-engineering",
-      "description": "Skills for checking the tests AI coding agents write: pre-PR integrity and red checks, mutation testing and suite health"
+      "description": "Skills for agentic engineering, from development with AI coding agents to checking the code and tests they write and taking it through tested releases"
     }
   ]
 }
