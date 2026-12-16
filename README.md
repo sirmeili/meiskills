@@ -19,6 +19,7 @@ The repo works three ways:
 | | [`test-integrity`](plugins/meiskills-agentic-engineering/skills/test-integrity/SKILL.md) | Reads the branch's diff for tests weakened to get to green (skipped, deleted, loosened, goalposts moved, failures swallowed, config relaxed), judges each against the spec, then fix, log as one issue, or stop. |
 | | [`red-check`](plugins/meiskills-agentic-engineering/skills/red-check/SKILL.md) | Reverts the branch's source in a throwaway worktree and runs its new tests: each must fail, for the right reason, or it proves nothing about the change. |
 | | [`suite-health`](plugins/meiskills-agentic-engineering/skills/suite-health/SKILL.md) | Runs the suite several times in shuffled order and reports flaky, order-dependent, slow and long-skipped tests. |
+| | [`release`](plugins/meiskills-agentic-engineering/skills/release/SKILL.md) | Drives a release from scoping to the final tag: release candidates, the manual checklist walked with your testers, release bugs, sign-off and publish, all kept in one issue any session can resume. `setup` sets a project up for it, or audits one that is. |
 
 Skills are grouped into **plugins** by area, so you can install just the ones you need. Every plugin is named `meiskills-<area>`, so its skills run as `/meiskills-<area>:<skill>`.
 

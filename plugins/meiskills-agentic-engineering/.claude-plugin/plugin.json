@@ -1,12 +1,12 @@
 {
   "name": "meiskills-agentic-engineering",
-  "version": "2.1.0",
-  "description": "Skills for checking the tests AI coding agents write: pre-PR integrity and red checks, mutation testing and suite health",
+  "version": "2.2.0",
+  "description": "Skills for agentic engineering, from development with AI coding agents to checking the code and tests they write and taking it through tested releases",
   "author": {
     "name": "sirmeili"
   },
   "homepage": "https://github.com/sirmeili/meiskills/tree/main/plugins/meiskills-agentic-engineering",
   "repository": "https://github.com/sirmeili/meiskills",
   "license": "MIT",
-  "keywords": ["agentic-engineering", "mutation-testing", "testing", "test-quality", "test-integrity", "flaky-tests", "pre-pr"]
+  "keywords": ["agentic-engineering", "mutation-testing", "testing", "test-quality", "test-integrity", "flaky-tests", "pre-pr", "development", "delivery", "release", "release-candidates", "manual-testing"]
 }
