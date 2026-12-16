@@ -1,6 +1,6 @@
 {
   "name": "meiskills-agentic-engineering",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Skills for checking the tests AI coding agents write: pre-PR integrity and red checks, mutation testing and suite health",
   "author": {
     "name": "sirmeili"

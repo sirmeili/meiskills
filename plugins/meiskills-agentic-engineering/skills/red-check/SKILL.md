@@ -23,7 +23,7 @@ A test that passes with or without the change proves nothing about the change. P
    - no test cases were added or changed: nothing to check.
    - no source changed: the tests cover existing behaviour, so green is expected.
    - the spec or commits call the branch a pure refactor: tests are meant to stay green; suggest `test-integrity` instead.
-3. **Worktree.** `git worktree add --detach <temp-dir>/red-check-<repo> HEAD`, then run the "Worktree prep" from `docs/agents/mutation-testing.md` if it exists, or the project's normal install. If prep fails, stop and report: this skill never reverts source in the user's checkout.
+3. **Worktree.** `git worktree add --detach <temp-dir>/red-check-<repo> HEAD`, then run the "Worktree prep" from `docs/agents/mutation-testing.md` for each area the branch touches (matched by path; a doc without sections is one area), or the project's normal install for those areas only. If prep fails, stop and report: this skill never reverts source in the user's checkout.
 4. **Baseline.** Run the listed tests in the worktree as-is. Each must pass. A test red here is broken, not evidence: report it and leave it out of the check.
 5. **Revert the source**, in the worktree: `git checkout <base> -- <changed source files>`, and delete source files the branch added. Leave every test file, fixture and snapshot at HEAD.
 6. **Run the listed tests** and classify each:

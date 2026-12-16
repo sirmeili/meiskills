@@ -6,7 +6,7 @@ Installs as `meiskills-agentic-engineering@meiskills`. Skills run as `/meiskills
 
 | Skill | Use it when |
 |---|---|
-| [`setup-test-checks`](skills/setup-test-checks/SKILL.md) | Once per repo: you want agents to run `test-integrity` and `red-check` before every PR, and optionally a real mutation tool (Stryker, mutmut, cosmic-ray, PIT, cargo-mutants…) for `mutation-test`. |
+| [`setup-test-checks`](skills/setup-test-checks/SKILL.md) | Once per repo: you want agents to run `test-integrity` and `red-check` before every PR, and optionally a real mutation tool per area (Stryker, mutmut, cosmic-ray, PIT, cargo-mutants…) for `mutation-test`. |
 | [`test-integrity`](skills/test-integrity/SKILL.md) | You want to know whether tests were weakened to get to green: skipped, deleted, loosened, expected values changed, failures swallowed, config relaxed. Default: the current branch's changes, uncommitted work included. |
 | [`red-check`](skills/red-check/SKILL.md) | You want to know whether the branch's new and changed tests fail without its source changes, i.e. whether each one proves the change. Default: the current branch's committed changes. |
 | [`mutation-test`](skills/mutation-test/SKILL.md) | You want to know whether your tests would actually catch bugs, and which tests add nothing. Default: the current branch's changes. `scan` lists weak spots across the codebase; `all` mutates everything. |
@@ -25,7 +25,7 @@ Each skill answers one question, on its own cadence:
 
 `test-integrity` only reads the diff, so it's the cheapest. `red-check` reverts the branch's source and runs its new tests: a test that stays green proves nothing about the change. Neither says whether a test would catch a *bug*; that's mutation testing.
 
-Mutation testing plants small bugs (flip a `>=`, drop a call, change a return value) and checks a test fails for each. A bug no test catches is a gap in the tests. The same run shows which tests catch nothing another test doesn't: candidates to delete. With a tool set up, `mutation-test` uses the commands in `docs/agents/mutation-testing.md`; without one it mutates by hand.
+Mutation testing plants small bugs (flip a `>=`, drop a call, change a return value) and checks a test fails for each. A bug no test catches is a gap in the tests. The same run shows which tests catch nothing another test doesn't: candidates to delete. With a tool set up, `mutation-test` uses the commands in `docs/agents/mutation-testing.md`, one section per area of the repo; an area without one is mutated by hand. A mutant counts as caught only when a test assertion fails: import errors, coverage gates and timeouts are reported as errored, not caught.
 
 `red-check`, `mutation-test` and `suite-health` run in a throwaway `git worktree` of your last commit, so your checkout, your uncommitted work and any sibling sessions are never touched, and an interrupted run can't leave a change on your branch. Commit what you want checked first.
 
@@ -53,6 +53,10 @@ Designed while learning agentic engineering: agent-written tests that pass are n
 - `git`, and for every skill but `test-integrity` a passing test suite.
 - Optional: a mutation tool for your language (`setup-test-checks` installs one).
 
-## Upgrading from 1.x
+## Upgrading
+
+From 2.0: a single-tool `docs/agents/mutation-testing.md` still works as one area. Rerun `setup-test-checks` to split it per area and add the "Narrow tests" line and whether "Killed by" is complete; the redundant-test report needs complete kill data.
+
+### From 1.x
 
 `mutation-test-setup` is now Section B of `setup-test-checks`. An existing `docs/agents/mutation-testing.md` keeps working; rerun setup to add its new "Killed by" line.
